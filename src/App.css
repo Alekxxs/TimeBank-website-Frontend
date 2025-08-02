@@ -696,7 +696,7 @@ body {
 }
 
 .testimonials-container {
-  max-width: 1380px;
+  max-width: 1600px;
   margin: 0 auto;
   overflow: hidden; /* Hide scrolling content */
   position: relative;
@@ -705,12 +705,12 @@ body {
 /* Fade masks for marquee edges - VERY SUBTLE */
 .testimonials-container::before,
 .testimonials-container::after {
-  content: '';
+  
   position: absolute;
   top: 180px; /* ✅ Start below the header */
   height: 400px; /* ✅ Reduced height */
-  width: 80px;
-  z-index: 2;
+  width: 100px;
+  /* z-index: 2; */
   pointer-events: none;
 }
 
