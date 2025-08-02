@@ -3,8 +3,10 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Work Sans', sans-serif;
+  font-family: 'Work Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  font-display: swap;
 }
+
 
 body {
   background-color: #fff2f2;
@@ -124,6 +126,8 @@ body {
   text-decoration: none;
   font-weight: 500;
   font-size: 18px;
+  transition: background-color 0.3s ease;
+  will-change: background-color;
 }
 
 .get-started-btn:hover {
@@ -229,11 +233,13 @@ body {
   font-size: 16px;
   cursor: pointer;
   transition: all 0.3s ease;
+  will-change: transform, background-color;
+  transform: translate3d(0, 0, 0);
 }
 
 .btn-primary:hover {
   background-color: #f3f4f6;
-  transform: translateY(-1px);
+  transform: translate3d(0, -1px, 0);
 }
 
 .btn-secondary {
@@ -246,6 +252,8 @@ body {
   font-size: 16px;
   cursor: pointer;
   transition: all 0.3s ease;
+  will-change: transform, background-color;
+  transform: translate3d(0, 0, 0);
 }
 
 .btn-secondary:hover {
@@ -331,7 +339,7 @@ body {
 
 .card-1 {
   flex: 1;
-  background-image: url('/public/images/pexels-olly-3768114.jpg');
+  background-image: url('/public/images/1.jpg');
   background-size: cover;
   background-position: center;
 }
@@ -453,19 +461,31 @@ body {
 }
 
 .image-1 img {
+  width: 100%;
   height: 320px;
+  object-fit: cover;
 }
 
 .image-2 img {
+  width: 100%;
   height: 200px;
+  object-fit: cover;
 }
 
 .image-3 img {
+  width: 100%;
   height: 210px;
+  object-fit: cover;
+}
+
+.image-item img {
+  transition: transform 0.3s ease;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 
 .image-item img:hover {
-  transform: scale(1.05); 
+  transform: translate3d(0, 0, 0) scale(1.05);
 }
 
 .connection-content {
@@ -516,11 +536,13 @@ body {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
+  will-change: transform, background-color;
+  transform: translate3d(0, 0, 0);
 }
 
 .join-waitlist-btn:hover {
   background-color: #166534;
-  transform: translateY(-1px);
+  transform: translate3d(0, -1px, 0);
 }
 
 /* How TimeBank Works Section */
@@ -588,36 +610,38 @@ body {
 }
 
 .step-card {
-    background-size: cover;
-    background-position: center;
-    border-radius: 24px;
-    overflow: hidden;
-    height: 300px;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    transition: transform 0.5s ease;
+  background-size: cover;
+  background-position: center;
+  border-radius: 24px;
+  overflow: hidden;
+  height: 300px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: transform 0.5s ease;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 
 .step-card:hover {
-    transform: translateY(-20px);
+  transform: translate3d(0, -20px, 0);
 }
 
 .step-1 {
-    background: linear-gradient(rgba(139, 69, 19, 0.7), rgba(101, 67, 33, 0.8)), url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+    background: linear-gradient(rgba(139, 69, 19, 0.7), rgba(101, 67, 33, 0.8)), url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=400&h=300&fit=crop');
     background-size: cover;
     background-position: center;
 }
 
 .step-2 {
-    background: linear-gradient(rgba(47, 79, 79, 0.7), rgba(25, 42, 42, 0.8)), url('https://images.unsplash.com/photo-1544027993-37dbfe43562a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+    background: linear-gradient(rgba(47, 79, 79, 0.7), rgba(25, 42, 42, 0.8)), url('https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=400&h=300&fit=crop');
     background-size: cover;
     background-position: center;
 }
 
 .step-3 {
-    background: linear-gradient(rgba(165, 42, 42, 0.7), rgba(139, 69, 19, 0.8)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+    background: linear-gradient(rgba(165, 42, 42, 0.7), rgba(139, 69, 19, 0.8)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&h=300&fit=crop');
     background-size: cover;
     background-position: center;
 }
@@ -727,21 +751,45 @@ body {
   align-items: flex-start;
   animation: marquee 20s linear infinite;
   width: max-content;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 
 /* Marquee Animation */
 @keyframes marquee {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 /* Pause animation on hover */
+/* Pause animation on hover */
 .testimonials-row:hover {
   animation-play-state: paused;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .testimonials-row {
+    animation: none;
+  }
+  
+  .step-card {
+    transition: none;
+  }
+  
+  .step-card:hover {
+    transform: none;
+  }
+  
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .testimonial-item {
@@ -767,6 +815,7 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
+  aspect-ratio: 250/290;
 }
 
 .testimonial-image img:error,
@@ -2218,11 +2267,13 @@ body {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
+  will-change: transform, background-color, box-shadow;
+  transform: translate3d(0, 0, 0);
 }
 
 .cta-button:hover {
   background-color: #f9fafb;
-  transform: translateY(-2px);
+  transform: translate3d(0, -2px, 0);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 

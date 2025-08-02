@@ -47,14 +47,15 @@ function App() {
           loop 
           muted 
           playsInline
-          preload="auto"
-          loading="eager"
+          preload="metadata"
+          poster="/images/video-poster.jpg"
           onLoadedData={() => {
             const video = document.querySelector('.hero-video');
-            video.playbackRate = 1.0;
+            if (video) video.playbackRate = 1.0;
           }}
         >
-          <source src="/video.mp4" type="video/mp4" />
+  <source src="/video-compressed.webm" type="video/webm" />
+  <source src="/video-compressed.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
         <div className="hero-overlay"></div>
@@ -150,14 +151,29 @@ function App() {
           <div className="connection-images">
             <div className="image-grid">
               <div className="image-item image-1">
-                <img src="/images/woman-headphones.jpg" alt="Woman with headphones" />
-              </div>
-              <div className="image-item image-2">
-                <img src="/images/woman-phone.jpg" alt="Woman on phone" />
-              </div>
-              <div className="image-item image-3">
-                <img src="/images/man-bench.jpg" alt="Man on bench" />
-              </div>
+  <img 
+    src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=300&h=320&fit=crop&crop=face" 
+    alt="Elderly woman wearing headphones, smiling"
+    loading="lazy"
+    decoding="async"
+  />
+</div>
+<div className="image-item image-2">
+  <img 
+    src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300&h=200&fit=crop&crop=face" 
+    alt="Senior woman having a video call conversation"
+    loading="lazy"
+    decoding="async"
+  />
+</div>
+<div className="image-item image-3">
+  <img 
+    src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=450&h=210&fit=crop&crop=center" 
+    alt="Elderly man sitting on bench, looking thoughtful"
+    loading="lazy"
+    decoding="async"
+  />
+</div>
             </div>
           </div>
 
@@ -259,105 +275,113 @@ function App() {
           {/* Testimonials - Marquee Layout */}
           <div className="testimonials-row">
             {/* First Testimonial */}
-            <div className="testimonial-item">
-              <div className="testimonial-image">
-                <img 
-                  src="/images/priya2.jpg" 
-                  alt="Priya from Pune"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    e.target.nextElementSibling.style.display = 'flex';
-                  }}
-                />
-                <div className="testimonial-image-fallback testimonial-image-fallback-1">
-                  Priya from Pune
-                </div>
-              </div>
-              <div className="testimonial-content">
-                <p className="testimonial-quote">
-                  "After my father's stroke, he stopped talking much. <strong>TimeBack gave him someone to connect with daily</strong> — now he laughs again. It brought life back into our home."
-                </p>
-                <div className="testimonial-author">
-                  <span className="testimonial-author-name">Priya, Pune</span>
-                </div>
-              </div>
-            </div>
+<div className="testimonial-item">
+  <div className="testimonial-image">
+    <img 
+      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=250&h=290&fit=crop&crop=face" 
+      alt="Priya from Pune"
+      loading="lazy"
+      decoding="async"
+      onError={(e) => {
+        e.target.style.display = 'none';
+        e.target.nextElementSibling.style.display = 'flex';
+      }}
+    />
+    <div className="testimonial-image-fallback testimonial-image-fallback-1">
+      Priya from Pune
+    </div>
+  </div>
+  <div className="testimonial-content">
+    <p className="testimonial-quote">
+      "After my father's stroke, he stopped talking much. <strong>TimeBank gave him someone to connect with daily</strong> — now he laughs again. It brought life back into our home."
+    </p>
+    <div className="testimonial-author">
+      <span className="testimonial-author-name">Priya, Pune</span>
+    </div>
+  </div>
+</div>
 
-            {/* Second Testimonial */}
-            <div className="testimonial-item">
-              <div className="testimonial-image">
-                <img 
-                  src="/images/priya.jpg" 
-                  alt="Priya from Mumbai"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    e.target.nextElementSibling.style.display = 'flex';
-                  }}
-                />
-                <div className="testimonial-image-fallback testimonial-image-fallback-2">
-                  Priya from Mumbai
-                </div>
-              </div>
-              <div className="testimonial-content">
-                <p className="testimonial-quote">
-                  "After moving to a new city, <strong>TimeBack helped me find genuine connections.</strong> The conversations feel natural and meaningful — it's like having a friend who truly listens."
-                </p>
-                <div className="testimonial-author">
-                  <span className="testimonial-author-name">Priya, Mumbai</span>
-                </div>
-              </div>
-            </div>
+{/* Second Testimonial */}
+<div className="testimonial-item">
+  <div className="testimonial-image">
+    <img 
+      src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=250&h=290&fit=crop&crop=face" 
+      alt="Priya from Mumbai"
+      loading="lazy"
+      decoding="async"
+      onError={(e) => {
+        e.target.style.display = 'none';
+        e.target.nextElementSibling.style.display = 'flex';
+      }}
+    />
+    <div className="testimonial-image-fallback testimonial-image-fallback-2">
+      Priya from Mumbai
+    </div>
+  </div>
+  <div className="testimonial-content">
+    <p className="testimonial-quote">
+      "After moving to a new city, <strong>TimeBank helped me find genuine connections.</strong> The conversations feel natural and meaningful — it's like having a friend who truly listens."
+    </p>
+    <div className="testimonial-author">
+      <span className="testimonial-author-name">Priya, Mumbai</span>
+    </div>
+  </div>
+</div>
 
-            {/* Duplicate testimonials for seamless loop */}
-            {/* First Testimonial - Duplicate */}
-            <div className="testimonial-item">
-              <div className="testimonial-image">
-                <img 
-                  src="/images/priya2.jpg" 
-                  alt="Priya from Pune"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    e.target.nextElementSibling.style.display = 'flex';
-                  }}
-                />
-                <div className="testimonial-image-fallback testimonial-image-fallback-1">
-                  Priya from Pune
-                </div>
-              </div>
-              <div className="testimonial-content">
-                <p className="testimonial-quote">
-                  "After my father's stroke, he stopped talking much. <strong>TimeBack gave him someone to connect with daily</strong> — now he laughs again. It brought life back into our home."
-                </p>
-                <div className="testimonial-author">
-                  <span className="testimonial-author-name">Priya, Pune</span>
-                </div>
-              </div>
-            </div>
+{/* Duplicate testimonials for seamless loop */}
+{/* First Testimonial - Duplicate (Anjali from Delhi) */}
+<div className="testimonial-item">
+  <div className="testimonial-image">
+    <img 
+      src="https://images.unsplash.com/photo-1494790108755-2616c96c791d?w=250&h=290&fit=crop&crop=face" 
+      alt="Anjali from Delhi"
+      loading="lazy"
+      decoding="async"
+      onError={(e) => {
+        e.target.style.display = 'none';
+        e.target.nextElementSibling.style.display = 'flex';
+      }}
+    />
+    <div className="testimonial-image-fallback testimonial-image-fallback-1">
+      Anjali from Delhi
+    </div>
+  </div>
+  <div className="testimonial-content">
+    <p className="testimonial-quote">
+      "TimeBank connected my grandmother with a wonderful companion who calls her every evening. <strong>The joy in her voice is something I hadn't heard in years.</strong> This service truly understands loneliness."
+    </p>
+    <div className="testimonial-author">
+      <span className="testimonial-author-name">Anjali, Delhi</span>
+    </div>
+  </div>
+</div>
 
-            {/* Second Testimonial - Duplicate */}
-            <div className="testimonial-item">
-              <div className="testimonial-image">
-                <img 
-                  src="/images/priya.jpg" 
-                  alt="Priya from Mumbai"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    e.target.nextElementSibling.style.display = 'flex';
-                  }}
-                />
-                <div className="testimonial-image-fallback testimonial-image-fallback-2">
-                  Priya from Mumbai
-                </div>
-              </div>
-              <div className="testimonial-content">
-                <p className="testimonial-quote">
-                  "After moving to a new city, <strong>TimeBack helped me find genuine connections.</strong> The conversations feel natural and meaningful — it's like having a friend who truly listens."
-                </p>
-                <div className="testimonial-author">
-                  <span className="testimonial-author-name">Priya, Mumbai</span>
-                </div>
-              </div>
-            </div>
+{/* Second Testimonial - Duplicate (Meera from Bangalore) */}
+<div className="testimonial-item">
+  <div className="testimonial-image">
+    <img 
+      src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=250&h=290&fit=crop&crop=face" 
+      alt="Meera from Bangalore"
+      loading="lazy"
+      decoding="async"
+      onError={(e) => {
+        e.target.style.display = 'none';
+        e.target.nextElementSibling.style.display = 'flex';
+      }}
+    />
+    <div className="testimonial-image-fallback testimonial-image-fallback-2">
+      Meera from Bangalore
+    </div>
+  </div>
+  <div className="testimonial-content">
+    <p className="testimonial-quote">
+      "As a working professional, I wanted to give back. <strong>TimeBank made it easy to become a companion</strong> and now I have meaningful conversations with elderly folks twice a week. It's incredibly fulfilling."
+    </p>
+    <div className="testimonial-author">
+      <span className="testimonial-author-name">Meera, Bangalore</span>
+    </div>
+  </div>
+</div>
           </div>
         </div>
       </section>
@@ -495,7 +519,12 @@ function App() {
             </button>
           </div>
           <div className="cta-image">
-            <img src="/images/cta-person.jpg" alt="Person on phone call" />
+            {/* <img 
+              src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=500&h=500&fit=crop&crop=center" 
+              alt="Person on phone "
+              loading="lazy"
+              decoding="async"
+            /> */}
             <div className="cta-image-fallback">
               <div className="fallback-content">
                 <span>📞</span>
