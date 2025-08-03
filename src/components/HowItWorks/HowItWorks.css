@@ -1,0 +1,293 @@
+/* HowItWorks Component Styles */
+
+.how-it-works-section {
+  background-color: #132422;
+  padding: 100px 20px;
+  color: white;
+  border-radius: 32px 32px 0 0;
+  margin: 0 20px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.how-it-works-container {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.how-it-works-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 80px;
+  gap: 80px;
+}
+
+.how-it-works-left {
+  flex: 1;
+  max-width: 500px;
+}
+
+.how-it-works-subtitle {
+  font-size: 19px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.how-it-works-title {
+  font-size: clamp(24px, 3vw, 35px);
+  font-weight: 200;
+  line-height: 1.2;
+  color: white;
+}
+
+.how-it-works-right {
+  flex: 1;
+  max-width: 500px;
+  display: flex;
+  align-items: flex-end;
+  min-height: 120px;
+}
+
+.how-it-works-description {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+}
+
+/* Steps Grid */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.step-card {
+  background-size: cover;
+  background-position: center;
+  border-radius: 24px;
+  overflow: hidden;
+  height: 300px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: transform 0.5s ease;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.step-card:hover {
+  transform: translate3d(0, -20px, 0);
+}
+
+.step-1 {
+  background: linear-gradient(rgba(139, 69, 19, 0.7), rgba(101, 67, 33, 0.8)), url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=400&h=300&fit=crop');
+  background-size: cover;
+  background-position: center;
+}
+
+.step-2 {
+  background: linear-gradient(rgba(47, 79, 79, 0.7), rgba(25, 42, 42, 0.8)), url('https://images.unsplash.com/photo-1544027993-37dbfe43562a?w=400&h=300&fit=crop');
+  background-size: cover;
+  background-position: center;
+}
+
+.step-3 {
+  background: linear-gradient(rgba(165, 42, 42, 0.7), rgba(139, 69, 19, 0.8)), url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=400&h=300&fit=crop');
+  background-size: cover;
+  background-position: center;
+}
+
+.step-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.4) 50%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+}
+
+.step-content {
+  position: relative;
+  z-index: 2;
+  padding: 30px 30px;
+  color: white;
+}
+
+.step-number {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  font-style: italic;
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+
+.step-title {
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 200;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.step-description {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.5;
+}
+
+/* RESPONSIVE STYLES */
+
+/* Extra Large screens */
+@media (max-width: 1200px) {
+  .how-it-works-section {
+    max-width: 95vw;
+    margin: 0 2.5vw;
+  }
+}
+
+/* Large tablets */
+@media (max-width: 1024px) {
+  .how-it-works-header {
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  
+  .steps-grid {
+    gap: 24px;
+  }
+  
+  .step-card {
+    height: 320px;
+  }
+  
+  .step-card:hover {
+    transform: translateY(-10px);
+  }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  .how-it-works-header {
+    flex-direction: column;
+    gap: 40px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+  }
+  
+  .how-it-works-right {
+    align-items: flex-start;
+    min-height: auto;
+  }
+  
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .step-card {
+    height: 300px;
+  }
+}
+
+/* Mobile landscape */
+@media (max-width: 768px) {
+  .how-it-works-section {
+    padding: 80px 16px;
+    margin: 0 16px;
+    border-radius: 24px 24px 0 0;
+  }
+  
+  .how-it-works-header {
+    margin-bottom: 50px;
+  }
+  
+  .step-content {
+    padding: 32px 24px;
+  }
+  
+  .step-card {
+    height: 280px;
+  }
+  
+  .step-card:hover {
+    transform: translateY(-8px);
+  }
+}
+
+/* Mobile portrait */
+@media (max-width: 600px) {
+  .how-it-works-section {
+    padding: 60px 12px;
+  }
+  
+  .step-content {
+    padding: 28px 20px;
+  }
+  
+  .step-title {
+    font-size: 22px;
+  }
+  
+  .step-description {
+    font-size: 14px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .step-card {
+    height: 250px;
+  }
+  
+  .step-content {
+    padding: 24px 16px;
+  }
+  
+  .how-it-works-section {
+    padding: 50px 12px;
+  }
+  
+  .step-card:hover {
+    transform: translateY(-5px);
+  }
+}
+
+/* Very small screens */
+@media (max-width: 320px) {
+  .step-card {
+    height: 220px;
+  }
+  
+  .step-content {
+    padding: 20px 12px;
+  }
+  
+  .step-title {
+    font-size: 18px;
+  }
+  
+  .step-description {
+    font-size: 13px;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .step-card {
+    transition: none;
+  }
+  
+  .step-card:hover {
+    transform: none;
+  }
+}

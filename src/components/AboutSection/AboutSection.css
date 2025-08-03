@@ -1,0 +1,233 @@
+/* AboutSection Component Styles */
+
+/* TimeBack Section */
+.timeback-section {
+  padding: 80px 20px;
+  background-color: #fff2f2;
+}
+
+.timeback-container {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.timeback-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 60px;
+  gap: 50px;
+}
+
+.timeback-left {
+  flex: 1.2;
+}
+
+.timeback-right {
+  flex: 1;
+  padding-left: 0px;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100px;
+}
+
+.timeback-title {
+  font-size: clamp(24px, 3vw, 33px);
+  line-height: 1.3;
+  color: #1f2937;
+  margin-bottom: 0;
+  max-width: 600px;
+  font-weight: unset;
+}
+
+.timeback-description {
+  font-size: 17px;
+  color: #6b7280;
+  line-height: 1.6;
+  max-width: 540px;
+}
+
+.timeback-subtitle {
+  font-size: 19px;
+  color: #6b7280;
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+/* Cards Grid */
+.cards-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cards-row {
+  display: flex;
+  gap: 24px;
+}
+
+.card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  height: 280px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+}
+
+.card-1 {
+  flex: 1;
+  background-image: url('/public/images/1.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.card-2 {
+  flex: 2;
+  background-image: url('/public/images/pexels-cottonbro-4057758.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.card-3 {
+  flex: 2;
+  background-image: url('/public/images/linkedin-sales-solutions-W3Jl3jREpDY-unsplash.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.card-4 {
+  flex: 1;
+  background-image: url('/public/images/kate-bezzubets-SElvO7gsZFQ-unsplash.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.1);
+  z-index: 1;
+}
+
+.card-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  padding: 32px;
+  width: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 1.5) 0%,
+    rgba(0, 0, 0, 0.8) 50%,
+    rgba(1, 0, 0, 0.01) 100%
+  );
+}
+
+.card-content h3 {
+  font-size: 24px;
+  font-weight: unset;
+  margin-bottom: 12px;
+}
+
+.card-content p {
+  font-size: 16px;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+/* RESPONSIVE STYLES */
+
+/* Large tablets */
+@media (max-width: 1024px) {
+  .timeback-header {
+    gap: 40px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 900px) {
+  .timeback-header {
+    flex-direction: column;
+    gap: 30px;
+    text-align: left;
+  }
+  
+  .timeback-right {
+    align-items: flex-start;
+    min-height: auto;
+  }
+}
+
+/* Mobile landscape */
+@media (max-width: 768px) {
+  .cards-row {
+    flex-direction: column;
+  }
+  
+  .card {
+    height: 200px;
+  }
+  
+  .card-content {
+    padding: 24px;
+  }
+  
+  .timeback-section {
+    padding: 60px 16px;
+  }
+}
+
+/* Mobile portrait */
+@media (max-width: 600px) {
+  .card-content {
+    padding: 20px;
+  }
+  
+  .card-content h3 {
+    font-size: 20px;
+  }
+  
+  .timeback-header {
+    text-align: center;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .card {
+    height: 180px;
+  }
+  
+  .card-content {
+    padding: 16px;
+  }
+  
+  .card-content h3 {
+    font-size: 18px;
+  }
+  
+  .timeback-section {
+    padding: 40px 12px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 320px) {
+  .card {
+    height: 160px;
+  }
+  
+  .card-content {
+    padding: 12px;
+  }
+  
+  .card-content h3 {
+    font-size: 16px;
+  }
+}

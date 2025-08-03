@@ -1,0 +1,143 @@
+/* Header Component Styles */
+
+/* Main header container */
+.main-header {
+  background-color: #fff2f2;
+  padding: 8px;
+}
+
+.main-header .container {
+  max-width: 1350px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo section */
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  background-color: #fff2f2;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 20px;
+  margin-right: 12px;
+}
+
+.logo span {
+  font-size: 30px;
+  font-weight: bold;
+  color: #394149;
+}
+
+/* Navigation menu */
+.nav-menu {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.nav-menu a {
+  color: black;
+  font-weight: lighter;
+  font-size: 18px;
+  text-decoration: none;
+}
+
+.nav-menu a:hover {
+  color: black;
+}
+
+/* Header buttons */
+.header-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.login-btn {
+  color: black;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.login-btn:hover {
+  color: #111827;
+}
+
+.get-started-btn {
+  background-color: #15803d;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 18px;
+  transition: background-color 0.3s ease;
+  will-change: background-color;
+}
+
+.get-started-btn:hover {
+  background-color: #166534;
+}
+
+/* RESPONSIVE STYLES */
+
+/* Large tablets */
+@media (max-width: 1024px) {
+  .nav-menu {
+    gap: 24px;
+  }
+  
+  .nav-menu a {
+    font-size: 16px;
+  }
+}
+
+/* Mobile landscape */
+@media (max-width: 768px) {
+  .main-header .container {
+    padding: 0 20px;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    text-align: center;
+  }
+  
+  .nav-menu {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    margin-top: 16px;
+  }
+}
+
+/* Mobile portrait */
+@media (max-width: 600px) {
+  .nav-menu {
+    display: none;
+  }
+  
+  .header-buttons {
+    justify-content: center;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .logo span {
+    font-size: 18px;
+  }
+}
