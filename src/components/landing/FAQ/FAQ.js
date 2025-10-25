@@ -1,7 +1,7 @@
-// components/FAQ/FAQ.js
+// components/landing/FAQ/FAQ.js
 import React from 'react';
 import FAQItem from './FAQItem';
-import useFAQ from '../../hooks/useFAQ';
+import useFAQ from '../../../hooks/useFAQ';  // ← FIXED PATH (changed from ../../ to ../../../)
 import './FAQ.css';
 
 function FAQ() {

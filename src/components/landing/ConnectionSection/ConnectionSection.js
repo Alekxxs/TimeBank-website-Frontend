@@ -1,8 +1,11 @@
 // components/ConnectionSection/ConnectionSection.js
 import React from 'react';
 import './ConnectionSection.css';
+import { useNavigate } from 'react-router-dom';
 
 function ConnectionSection() {
+  const navigate = useNavigate(); // Add navigation hook
+
   // Image data for the grid
   const images = [
     {
@@ -21,6 +24,11 @@ function ConnectionSection() {
       className: "image-3"
     }
   ];
+
+  // Handle Join Waitlist button click
+  const handleJoinWaitlist = () => {
+    navigate('/onboarding');
+  };
 
   return (
     <section className="connection-section">
@@ -60,7 +68,7 @@ function ConnectionSection() {
             Reserve your spot today.
           </p>
 
-          <button className="join-waitlist-btn">
+          <button className="join-waitlist-btn" onClick={handleJoinWaitlist}>
             Join the Waitlist ➔
           </button>
         </div>

@@ -1,12 +1,29 @@
 // components/HeroSection/HeroSection.js
 import React from 'react';
 import './HeroSection.css';
+import { useNavigate } from 'react-router-dom';
 
 function HeroSection() {
+  const navigate = useNavigate(); // Add navigation hook
+
   const handleVideoLoad = () => {
     // Make sure the video plays at normal speed once loaded
     const video = document.querySelector('.hero-video');
     if (video) video.playbackRate = 1.0;
+  };
+
+  // Handle Get Started button click
+  const handleGetStarted = () => {
+    navigate('/onboarding');
+  };
+
+  // Handle How it works button click
+  const handleHowItWorks = () => {
+    // Smooth scroll to How It Works section
+    const howItWorksSection = document.querySelector('.how-it-works-section');
+    if (howItWorksSection) {
+      howItWorksSection.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
@@ -37,10 +54,10 @@ function HeroSection() {
             emotional support.
           </p>
           <div className="hero-buttons">
-            <button className="btn-primary">
+            <button className="btn-primary" onClick={handleGetStarted}>
               Get Started ➔
             </button>
-            <button className="btn-secondary">
+            <button className="btn-secondary" onClick={handleHowItWorks}>
               How it works?
             </button>
           </div>

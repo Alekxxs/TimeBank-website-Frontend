@@ -1,0 +1,486 @@
+/* OnboardingFlow.css - Complete Onboarding Styles */
+
+.onboarding-container {
+  min-height: 100vh;
+  background: #FBF8F4;
+  display: flex;
+  flex-direction: column;
+}
+
+.onboarding-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100px 20px 120px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ===== PROGRESS INDICATOR ===== */
+.progress-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 64px;
+}
+
+.step-label {
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  color: #102720;
+  margin: 0;
+}
+
+.progress-indicators {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.progress-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1.6px solid #EAD7C2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 500;
+  font-size: 14.4px;
+  color: #6b7280;
+  transition: all 0.3s ease;
+}
+
+.progress-circle.active {
+  background: rgba(31, 122, 94, 0.09);
+  border-color: rgba(31, 122, 94, 0.18);
+  color: #1F7A5E;
+}
+
+.progress-circle svg {
+  color: #1F7A5E;
+}
+
+.progress-line {
+  width: 25.6px;
+  height: 1.6px;
+  background: #EAD7C2;
+  transition: background 0.3s ease;
+}
+
+.progress-line.active {
+  background: #1F7A5E;
+}
+
+/* ===== STEP CONTENT LAYOUTS ===== */
+.step-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 56px;
+}
+
+.step-content.step-centered {
+  max-width: 600px;
+}
+
+.step-content.step-wide {
+  max-width: 800px;
+}
+
+.step-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step-title {
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.2;
+  color: #102720;
+  margin: 0;
+}
+
+.step-description {
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #3E4746;
+  margin: 0;
+}
+
+/* ===== STEP 1: ROLE CARDS ===== */
+.role-cards {
+  display: flex;
+  gap: 32px;
+  width: 100%;
+  max-width: 1182px;
+}
+
+.role-card {
+  flex: 1;
+  background: #FFFFFF;
+  border: 2px solid #EAD7C2;
+  border-radius: 24px;
+  padding: 40px;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-height: 330px;
+}
+
+.role-card:hover {
+  border-color: #1F7A5E;
+  box-shadow: 0 4px 12px rgba(31, 122, 94, 0.1);
+}
+
+.role-card.selected {
+  border-color: #1F7A5E;
+  background: rgba(31, 122, 94, 0.02);
+}
+
+.role-radio {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+}
+
+.radio-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #EAD7C2;
+  background: #FBF8F4;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.radio-circle.checked {
+  border-color: #1F7A5E;
+  background: #1F7A5E;
+}
+
+.radio-circle.checked::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: white;
+}
+
+.role-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.role-icon.user-icon {
+  background: rgba(31, 122, 94, 0.09);
+  border: 2px solid rgba(31, 122, 94, 0.18);
+}
+
+.role-icon.volunteer-icon {
+  background: rgba(36, 82, 143, 0.09);
+  border: 2px solid rgba(36, 82, 143, 0.18);
+}
+
+.role-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.role-card-title {
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  color: #1C1E20;
+  margin: 0;
+}
+
+.role-card-description {
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #1C1E20;
+  margin: 0;
+}
+
+/* ===== FORM ELEMENTS ===== */
+.form-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-label {
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #102720;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 16px 20px;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 16px;
+  color: #102720;
+  background: #FFFFFF;
+  border: 1.5px solid #EAD7C2;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #1F7A5E;
+  box-shadow: 0 0 0 3px rgba(31, 122, 94, 0.1);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #9ca3af;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.field-note,
+.privacy-note {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+  color: #6b7280;
+  font-style: italic;
+  margin: 8px 0 0 0;
+  text-align: center;
+}
+
+/* ===== STEP 3: HELP OPTIONS ===== */
+.help-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  justify-content: center;
+}
+
+.help-pill {
+  padding: 12px 24px;
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #102720;
+  background: #FFFFFF;
+  border: 1.5px solid #EAD7C2;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.help-pill:hover {
+  border-color: #1F7A5E;
+  background: rgba(31, 122, 94, 0.05);
+}
+
+.help-pill.selected {
+  background: rgba(31, 122, 94, 0.15);
+  border-color: #1F7A5E;
+  color: #1F7A5E;
+}
+
+.helpful-tips {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.tips-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: rgba(31, 70, 122, 0.05);
+  border: 1.5px solid rgba(31, 70, 122, 0.2);
+  border-radius: 12px;
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #1F467A;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tips-toggle:hover {
+  background: rgba(31, 70, 122, 0.1);
+}
+
+.tips-toggle span {
+  flex: 1;
+  text-align: left;
+}
+
+/* ===== STEP 5: LOCATION FORM ===== */
+.location-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ===== SUCCESS PAGE ===== */
+.success-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 32px;
+  padding: 80px 20px;
+}
+
+.success-icon {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-title {
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 500;
+  font-size: 32px;
+  color: #102720;
+  margin: 0;
+  max-width: 600px;
+}
+
+.success-description {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 18px;
+  color: #3E4746;
+  margin: 0;
+  max-width: 500px;
+}
+
+.success-button {
+  padding: 16px 48px;
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  color: #FFFFFF;
+  background: #1F7A5E;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.success-button:hover {
+  background: #166534;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(31, 122, 94, 0.3);
+}
+
+/* ===== RESPONSIVE STYLES ===== */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .onboarding-main {
+    padding: 80px 16px 100px 16px;
+  }
+
+  .role-cards {
+    flex-direction: column;
+  }
+
+  .role-card {
+    min-height: auto;
+  }
+
+  .step-title {
+    font-size: 24px;
+  }
+
+  .step-description {
+    font-size: 16px;
+  }
+
+  .help-options {
+    gap: 8px;
+  }
+
+  .help-pill {
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .onboarding-main {
+    padding: 60px 12px 100px 12px;
+  }
+
+  .progress-section {
+    margin-bottom: 40px;
+  }
+
+  .step-title {
+    font-size: 22px;
+  }
+
+  .step-description {
+    font-size: 15px;
+  }
+
+  .role-card {
+    padding: 24px;
+  }
+
+  .role-card-title {
+    font-size: 20px;
+  }
+
+  .role-icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .success-title {
+    font-size: 26px;
+  }
+}
